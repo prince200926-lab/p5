@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 11 AI Commands Reference - Quick Copy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #16213e;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0f3460 0%, #533483 100%);
+            color: #e94560;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            color: #00d9ff;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+            color: #e0e0e0;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .search-box {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 16px;
+            border: 2px solid #0f3460;
+            border-radius: 10px;
+            transition: all 0.3s;
+            background: #0f0f23;
+            color: #e0e0e0;
+        }
+
+        .search-box input::placeholder {
+            color: #8b92a8;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #00d9ff;
+            box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.2);
+        }
+
+        .section {
+            margin-bottom: 40px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            background: linear-gradient(135deg, #0f3460 0%, #533483 100%);
+            color: #00d9ff;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid #1a4d7a;
+        }
+
+        .section-title::before {
+            content: "▶";
+            font-size: 0.8em;
+        }
+
+        .commands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .command-card {
+            background: #0f0f23;
+            border: 2px solid #1a4d7a;
+            border-radius: 10px;
+            padding: 15px;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .command-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 217, 255, 0.3);
+            border-color: #00d9ff;
+            background: #1a1a2e;
+        }
+
+        .command-code {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #00d9ff;
+            font-weight: 600;
+            margin-bottom: 8px;
+            word-break: break-all;
+        }
+
+        .command-desc {
+            font-size: 12px;
+            color: #8b92a8;
+            margin-bottom: 10px;
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, #0f3460 0%, #533483 100%);
+            color: #00d9ff;
+            border: 1px solid #1a4d7a;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .copy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 217, 255, 0.4);
+            background: linear-gradient(135deg, #1a4d7a 0%, #6a4c93 100%);
+        }
+
+        .copy-btn.copied {
+            background: linear-gradient(135deg, #00a86b 0%, #008556 100%);
+            color: #ffffff;
+            border-color: #00a86b;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #00a86b 0%, #008556 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: none;
+            animation: slideIn 0.3s ease-out;
+            z-index: 1000;
+            border: 1px solid #00a86b;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(400px); }
+            to { transform: translateX(0); }
+        }
+
+        .toast.show {
+            display: block;
+        }
+
+        .stats {
+            background: #0f0f23;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            border: 1px solid #1a4d7a;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #00d9ff;
+        }
+
+        .stat-label {
+            color: #8b92a8;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .commands-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                padding: 15px;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐍 Class 11 AI Commands Reference</h1>
+            <p>Arrays & DataFrames - Quick Copy for Practical Exam</p>
+        </header>
+
+        <div class="content">
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="totalCommands">0</div>
+                    <div class="stat-label">Total Commands</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="copiedCount">0</div>
+                    <div class="stat-label">Copied Today</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">9</div>
+                    <div class="stat-label">Categories</div>
+                </div>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Search commands... (e.g., 'array', 'csv', 'mean')">
+            </div>
+
+            <div id="sectionsContainer">
+                <!-- Import Libraries -->
+                <div class="section" data-category="import">
+                    <div class="section-title">📦 Import Libraries</div>
+                    <div class="commands-grid">
+                        <div class="command-card">
+                            <div class="command-code">import numpy as np</div>
+                            <div class="command-desc">Import NumPy for arrays</div>
+                            <button class="copy-btn" onclick="copyCommand('import numpy as np', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">import pandas as pd</div>
+                            <div class="command-desc">Import Pandas for DataFrames</div>
+                            <button class="copy-btn" onclick="copyCommand('import pandas as pd', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">import csv</div>
+                            <div class="command-desc">Import CSV module</div>
+                            <button class="copy-btn" onclick="copyCommand('import csv', this)">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NumPy Array Creation -->
+                <div class="section" data-category="numpy">
+                    <div class="section-title">🔢 NumPy - Array Creation</div>
+                    <div class="commands-grid">
+                        <div class="command-card">
+                            <div class="command-code">np.array([1,2,3])</div>
+                            <div class="command-desc">Create array from list</div>
+                            <button class="copy-btn" onclick="copyCommand('np.array([1,2,3])', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">np.zeros((3,4))</div>
+                            <div class="command-desc">Create array of zeros</div>
+                            <button class="copy-btn" onclick="copyCommand('np.zeros((3,4))', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">np.ones((2,3))</div>
+                            <div class="command-desc">Create array of ones</div>
+                            <button class="copy-btn" onclick="copyCommand('np.ones((2,3))', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">np.arange(0,10,2)</div>
+                            <div class="command-desc">Create range array</div>
+                            <button class="copy-btn" onclick="copyCommand('np.arange(0,10,2)', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">a.reshape(2,3)</div>
+                            <div class="command-desc">Reshape array dimensions</div>
+                            <button class="copy-btn" onclick="copyCommand('a.reshape(2,3)', this)">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Array Properties -->
+                <div class="section" data-category="properties">
+                    <div class="section-title">📊 Array Properties</div>
+                    <div class="commands-grid">
+                        <div class="command-card">
+                            <div class="command-code">a.shape</div>
+                            <div class="command-desc">Get array dimensions</div>
+                            <button class="copy-btn" onclick="copyCommand('a.shape', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">a.ndim</div>
+                            <div class="command-desc">Get number of dimensions</div>
+                            <button class="copy-btn" onclick="copyCommand('a.ndim', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">a.size</div>
+                            <div class="command-desc">Get total elements</div>
+                            <button class="copy-btn" onclick="copyCommand('a.size', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">a.dtype</div>
+                            <div class="command-desc">Get data type</div>
+                            <button class="copy-btn" onclick="copyCommand('a.dtype', this)">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Indexing & Slicing -->
+                <div class="section" data-category="indexing">
+                    <div class="section-title">🎯 Indexing & Slicing</div>
+                    <div class="commands-grid">
+                        <div class="command-card">
+                            <div class="command-code">a[0]</div>
+                            <div class="command-desc">Access first element</div>
+                            <button class="copy-btn" onclick="copyCommand('a[0]', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">a[1:3]</div>
+                            <div class="command-desc">Slice elements 1 to 3</div>
+                            <button class="copy-btn" onclick="copyCommand('a[1:3]', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">b[0,1]</div>
+                            <div class="command-desc">Access 2D element</div>
+                            <button class="copy-btn" onclick="copyCommand('b[0,1]', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">b[:,1]</div>
+                            <div class="command-desc">Get all rows, column 1</div>
+                            <button class="copy-btn" onclick="copyCommand('b[:,1]', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">b[1,:]</div>
+                            <div class="command-desc">Get row 1, all columns</div>
+                            <button class="copy-btn" onclick="copyCommand('b[1,:]', this)">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mathematical Operations -->
+                <div class="section" data-category="math">
+                    <div class="section-title">🧮 Mathematical & Statistical Operations</div>
+                    <div class="commands-grid">
+                        <div class="command-card">
+                            <div class="command-code">a + 5</div>
+                            <div class="command-desc">Add scalar to array</div>
+                            <button class="copy-btn" onclick="copyCommand('a + 5', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">a * 2</div>
+                            <div class="command-desc">Multiply array by scalar</div>
+                            <button class="copy-btn" onclick="copyCommand('a * 2', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">np.sum(a)</div>
+                            <div class="command-desc">Sum all elements</div>
+                            <button class="copy-btn" onclick="copyCommand('np.sum(a)', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">np.mean(a)</div>
+                            <div class="command-desc">Calculate mean</div>
+                            <button class="copy-btn" onclick="copyCommand('np.mean(a)', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">np.max(a)</div>
+                            <div class="command-desc">Find maximum value</div>
+                            <button class="copy-btn" onclick="copyCommand('np.max(a)', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">np.min(a)</div>
+                            <div class="command-desc">Find minimum value</div>
+                            <button class="copy-btn" onclick="copyCommand('np.min(a)', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">np.sum(a, axis=0)</div>
+                            <div class="command-desc">Sum along columns</div>
+                            <button class="copy-btn" onclick="copyCommand('np.sum(a, axis=0)', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">np.sum(a, axis=1)</div>
+                            <div class="command-desc">Sum along rows</div>
+                            <button class="copy-btn" onclick="copyCommand('np.sum(a, axis=1)', this)">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pandas DataFrame -->
+                <div class="section" data-category="pandas">
+                    <div class="section-title">🐼 Pandas - DataFrame Creation</div>
+                    <div class="commands-grid">
+                        <div class="command-card">
+                            <div class="command-code">pd.DataFrame(data)</div>
+                            <div class="command-desc">Create DataFrame from dict/list</div>
+                            <button class="copy-btn" onclick="copyCommand('pd.DataFrame(data)', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">pd.read_csv('file.csv')</div>
+                            <div class="command-desc">Read CSV file</div>
+                            <button class="copy-btn" onclick="copyCommand(\"pd.read_csv('file.csv')\", this)">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Viewing Data -->
+                <div class="section" data-category="viewing">
+                    <div class="section-title">👀 Viewing Data</div>
+                    <div class="commands-grid">
+                        <div class="command-card">
+                            <div class="command-code">df.head()</div>
+                            <div class="command-desc">Show first 5 rows</div>
+                            <button class="copy-btn" onclick="copyCommand('df.head()', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">df.tail()</div>
+                            <div class="command-desc">Show last 5 rows</div>
+                            <button class="copy-btn" onclick="copyCommand('df.tail()', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">df.shape</div>
+                            <div class="command-desc">Get (rows, columns)</div>
+                            <button class="copy-btn" onclick="copyCommand('df.shape', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">df.columns</div>
+                            <div class="command-desc">Get column names</div>
+                            <button class="copy-btn" onclick="copyCommand('df.columns', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">df.info()</div>
+                            <div class="command-desc">Get DataFrame info</div>
+                            <button class="copy-btn" onclick="copyCommand('df.info()', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">df.describe()</div>
+                            <div class="command-desc">Get statistical summary</div>
+                            <button class="copy-btn" onclick="copyCommand('df.describe()', this)">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Selecting Data -->
+                <div class="section" data-category="selecting">
+                    <div class="section-title">✂️ Selecting Data</div>
+                    <div class="commands-grid">
+                        <div class="command-card">
+                            <div class="command-code">df['column']</div>
+                            <div class="command-desc">Select single column</div>
+                            <button class="copy-btn" onclick="copyCommand(\"df['column']\", this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">df[['col1','col2']]</div>
+                            <div class="command-desc">Select multiple columns</div>
+                            <button class="copy-btn" onclick="copyCommand(\"df[['col1','col2']]\", this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">df.loc[row, col]</div>
+                            <div class="command-desc">Select by label</div>
+                            <button class="copy-btn" onclick="copyCommand('df.loc[row, col]', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">df.iloc[0, 1]</div>
+                            <div class="command-desc">Select by position</div>
+                            <button class="copy-btn" onclick="copyCommand('df.iloc[0, 1]', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">df[df['col'] > 10]</div>
+                            <div class="command-desc">Filter rows by condition</div>
+                            <button class="copy-btn" onclick="copyCommand(\"df[df['col'] > 10]\", this)">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modify Data -->
+                <div class="section" data-category="modify">
+                    <div class="section-title">✏️ Modify Data</div>
+                    <div class="commands-grid">
+                        <div class="command-card">
+                            <div class="command-code">df['new_col'] = value</div>
+                            <div class="command-desc">Add new column</div>
+                            <button class="copy-btn" onclick="copyCommand(\"df['new_col'] = value\", this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">df.drop('col', axis=1)</div>
+                            <div class="command-desc">Drop column</div>
+                            <button class="copy-btn" onclick="copyCommand(\"df.drop('col', axis=1)\", this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">df.drop(0, axis=0)</div>
+                            <div class="command-desc">Drop row by index</div>
+                            <button class="copy-btn" onclick="copyCommand('df.drop(0, axis=0)', this)">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Missing Values -->
+                <div class="section" data-category="missing">
+                    <div class="section-title">🔍 Handling Missing Values</div>
+                    <div class="commands-grid">
+                        <div class="command-card">
+                            <div class="command-code">df.isnull()</div>
+                            <div class="command-desc">Check for null values</div>
+                            <button class="copy-btn" onclick="copyCommand('df.isnull()', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">df.dropna()</div>
+                            <div class="command-desc">Remove null values</div>
+                            <button class="copy-btn" onclick="copyCommand('df.dropna()', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">df.fillna(0)</div>
+                            <div class="command-desc">Fill null with value</div>
+                            <button class="copy-btn" onclick="copyCommand('df.fillna(0)', this)">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sorting & Saving -->
+                <div class="section" data-category="sort">
+                    <div class="section-title">💾 Sorting & Saving</div>
+                    <div class="commands-grid">
+                        <div class="command-card">
+                            <div class="command-code">df.sort_values('col')</div>
+                            <div class="command-desc">Sort by column</div>
+                            <button class="copy-btn" onclick="copyCommand(\"df.sort_values('col')\", this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">df.to_csv('file.csv')</div>
+                            <div class="command-desc">Save to CSV file</div>
+                            <button class="copy-btn" onclick="copyCommand(\"df.to_csv('file.csv')\", this)">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CSV Module -->
+                <div class="section" data-category="csv">
+                    <div class="section-title">📄 CSV Module</div>
+                    <div class="commands-grid">
+                        <div class="command-card">
+                            <div class="command-code">csv.reader(file)</div>
+                            <div class="command-desc">Read CSV as list</div>
+                            <button class="copy-btn" onclick="copyCommand('csv.reader(file)', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">csv.writer(file)</div>
+                            <div class="command-desc">Write to CSV</div>
+                            <button class="copy-btn" onclick="copyCommand('csv.writer(file)', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">csv.DictReader(file)</div>
+                            <div class="command-desc">Read CSV as dictionary</div>
+                            <button class="copy-btn" onclick="copyCommand('csv.DictReader(file)', this)">Copy</button>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-code">csv.DictWriter(file)</div>
+                            <div class="command-desc">Write dictionary to CSV</div>
+                            <button class="copy-btn" onclick="copyCommand('csv.DictWriter(file)', this)">Copy</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">✓ Copied to clipboard!</div>
+
+    <script>
+        let copiedCount = 0;
+
+        // Count total commands on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            const totalCommands = document.querySelectorAll('.command-card').length;
+            document.getElementById('totalCommands').textContent = totalCommands;
+        });
+
+        function copyCommand(command, button) {
+            navigator.clipboard.writeText(command).then(function() {
+                // Update button
+                button.textContent = '✓ Copied!';
+                button.classList.add('copied');
+                
+                // Update counter
+                copiedCount++;
+                document.getElementById('copiedCount').textContent = copiedCount;
+                
+                // Show toast
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                
+                // Reset button after 2 seconds
+                setTimeout(function() {
+                    button.textContent = 'Copy';
+                    button.classList.remove('copied');
+                }, 2000);
+                
+                // Hide toast after 2 seconds
+                setTimeout(function() {
+                    toast.classList.remove('show');
+                }, 2000);
+            }).catch(function(err) {
+                alert('Failed to copy: ' + err);
+            });
+        }
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const sections = document.querySelectorAll('.section');
+            
+            sections.forEach(function(section) {
+                const cards = section.querySelectorAll('.command-card');
+                let sectionHasMatch = false;
+                
+                cards.forEach(function(card) {
+                    const code = card.querySelector('.command-code').textContent.toLowerCase();
+                    const desc = card.querySelector('.command-desc').textContent.toLowerCase();
+                    
+                    if (code.includes(searchTerm) || desc.includes(searchTerm)) {
+                        card.style.display = 'block';
+                        sectionHasMatch = true;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                // Show/hide section based on matches
+                if (sectionHasMatch || searchTerm === '') {
+                    section.style.display = 'block';
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+        });
+
+        // Print functionality
+        function printPage() {
+            window.print();
+        }
+    </script>
+</body>
+</html>
